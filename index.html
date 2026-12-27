@@ -16,7 +16,7 @@
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 // Replace these two placeholders with your Supabase Project URL and Publishable key.
-const SUPABASE_URL = 'https://foobnsfurprcetehveap.supabase.co/rest/v1/';
+const SUPABASE_URL = 'https://foobnsfurprcetehveap.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_rg1rqJMsneClXy21xPa34w_yj1HPE4Q';
 const configured = SUPABASE_URL.startsWith('https://') && SUPABASE_PUBLISHABLE_KEY.startsWith('sb_publishable_');
 const db = configured ? createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY) : null;
