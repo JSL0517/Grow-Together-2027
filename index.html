@@ -13,7 +13,8 @@
 <section id="admin" class="hidden"><div class="tag">TEAM WORKSPACE</div><h2>Outreach dashboard</h2><button class="secondary" onclick="logout()">Sign out</button><div class="tabs"><button class="active" onclick="tab('overview',this)">Overview</button><button onclick="tab('contacts',this)">Contacts</button><button onclick="tab('meetings',this)">Meetings</button></div><div id="overview"><div class="stats"><div class="stat"><b id="total">0</b><span>Total contacts</span></div><div class="stat"><b id="meetingCount">0</b><span>Meetings listed</span></div></div><h3>Journey progress</h3><div id="stages"></div></div><div id="contacts" class="hidden"><button class="secondary" onclick="csv()">↓ Export CSV</button><div id="contactList"></div></div><div id="meetings" class="hidden"><h3>Meeting schedule</h3><p class="muted">Add or edit meeting dates in Supabase table Editor → meetings.</p><div id="meetingList"></div></div></section>
 <div id="globalMsg"></div>
 </main><div class="foot">GROW TOGETHER 2027 · MALAYSIA</div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
 // Replace these two placeholders with your Supabase Project URL and Publishable key.
 const SUPABASE_URL = 'https://foobnsfurprcetehveap.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_rg1rqJMsneClXy21xPa34w_yj1HPE4Q';
