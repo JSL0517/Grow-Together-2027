@@ -5,160 +5,514 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#173f35">
 <title>Grow Together 2027</title>
+
 <style>
-:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#20352e;background:#f5f7f3}
-*{box-sizing:border-box}
-body{margin:0}
-.bar{min-height:64px;background:#fff;border-bottom:1px solid #e4ebe4;display:flex;align-items:center;justify-content:space-between;padding:12px max(18px,calc((100vw - 760px)/2))}
-.brand{font-weight:750;color:#245c47}
-button{border:0;border-radius:11px;padding:12px 16px;font-weight:650;cursor:pointer;font:inherit}
-button:disabled{opacity:.55;cursor:not-allowed}
-.bar button,.secondary{background:#edf3ed;color:#315a48}
-main{max-width:720px;margin:auto;padding:32px 18px 60px}
-.hero{padding:28px 0}
-.tag{font-size:11px;letter-spacing:1.5px;font-weight:800;color:#59836c}
-.hero h1{font-size:clamp(42px,8vw,64px);line-height:1.05;letter-spacing:-2px;margin:18px 0;color:#1e3a30}
-.hero h1 em{font-family:Georgia,serif;color:#4c8064}
-.lead{font-size:17px;line-height:1.6;color:#6c7b72;max-width:510px}
-.btn{background:#245c47;color:white;margin-top:12px}
-.card{background:white;border:1px solid #e1e9e1;border-radius:18px;padding:22px;margin:18px 0}
-.hidden{display:none!important}
-h2{margin:8px 0 10px;font-size:27px}
-.muted{color:#718078;font-size:14px;line-height:1.55}
-form{display:grid;gap:15px;margin-top:20px}
-label{display:grid;gap:7px;font-size:13px;font-weight:650}
-input,textarea,select{width:100%;border:1px solid #dce5dd;border-radius:10px;padding:12px;font:15px system-ui;color:#20352e;background:#fff}
-textarea{resize:vertical}
-.areas{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.area{padding:11px;border:1px solid #dce5dd;border-radius:10px;background:#fff;text-align:left;color:#53685b}
-.area.on{background:#edf5ef;border-color:#4c8064;color:#245c47}
-.consent{display:flex;align-items:flex-start;font-weight:450;line-height:1.5}
-.consent input{width:auto;margin:3px 7px 0 0}
-.msg{padding:12px;background:#fff3d9;color:#73551c;border-radius:10px;font-size:13px;margin-top:14px;overflow-wrap:anywhere}
-.msg.error{background:#fff0ef;color:#8b3028}
-.msg.success{background:#edf7ee;color:#245c47}
-.tabs{display:flex;gap:7px;overflow:auto;margin:20px 0}
-.tabs button{background:#edf3ed;color:#315a48}
-.tabs button.active{background:#245c47;color:#fff}
-.row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px;border:1px solid #e3eae3;border-radius:10px;margin:8px 0;font-size:13px}
-.row small{display:block;color:#718078;margin-top:4px}
-.row select,.row input{max-width:48%;padding:8px;font-size:12px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{padding:16px;background:#f2f6f1;border-radius:12px}
-.stat b{display:block;font-size:25px}
-.stat span{font-size:12px;color:#718078}
-.foot{text-align:center;color:#87938a;font-size:10px;letter-spacing:1.4px;padding:20px}
-@media(max-width:480px){.areas{grid-template-columns:1fr}.card{padding:18px}.hero{padding-top:12px}}
+:root {
+  font-family: system-ui,-apple-system,Segoe UI,sans-serif;
+  color: #20352e;
+  background: #f5f7f3;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+.bar {
+  min-height: 64px;
+  background: white;
+  border-bottom: 1px solid #e4ebe4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px max(18px,calc((100vw - 760px)/2));
+}
+.brand { font-weight: 750; color: #245c47; }
+
+button {
+  border: 0;
+  border-radius: 11px;
+  padding: 12px 16px;
+  font-weight: 650;
+  cursor: pointer;
+  font: inherit;
+}
+button:disabled { opacity: .55; cursor: not-allowed; }
+.bar button,.secondary {
+  background: #edf3ed;
+  color: #315a48;
+}
+
+main {
+  max-width: 720px;
+  margin: auto;
+  padding: 32px 18px 60px;
+}
+.hero { padding: 28px 0; }
+.tag {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  font-weight: 800;
+  color: #59836c;
+}
+.hero h1 {
+  font-size: clamp(42px,8vw,64px);
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin: 18px 0;
+  color: #1e3a30;
+}
+.hero h1 em {
+  font-family: Georgia,serif;
+  color: #4c8064;
+}
+.lead {
+  font-size: 17px;
+  line-height: 1.6;
+  color: #6c7b72;
+  max-width: 510px;
+}
+.btn {
+  background: #245c47;
+  color: white;
+  margin-top: 12px;
+}
+.card {
+  background: white;
+  border: 1px solid #e1e9e1;
+  border-radius: 18px;
+  padding: 22px;
+  margin: 18px 0;
+}
+.hidden { display: none !important; }
+h2 { margin: 8px 0 10px; font-size: 27px; }
+.muted {
+  color: #718078;
+  font-size: 14px;
+  line-height: 1.55;
+}
+form {
+  display: grid;
+  gap: 15px;
+  margin-top: 20px;
+}
+label {
+  display: grid;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 650;
+}
+input,textarea,select {
+  width: 100%;
+  border: 1px solid #dce5dd;
+  border-radius: 10px;
+  padding: 12px;
+  font: 15px system-ui;
+  color: #20352e;
+  background: white;
+}
+textarea { resize: vertical; }
+
+.areas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.area {
+  padding: 11px;
+  border: 1px solid #dce5dd;
+  border-radius: 10px;
+  background: white;
+  text-align: left;
+  color: #53685b;
+}
+.area.on {
+  background: #edf5ef;
+  border-color: #4c8064;
+  color: #245c47;
+}
+
+.consent {
+  display: flex;
+  align-items: flex-start;
+  font-weight: 450;
+  line-height: 1.5;
+}
+.consent input {
+  width: auto;
+  margin: 3px 7px 0 0;
+}
+.msg {
+  padding: 12px;
+  background: #fff3d9;
+  color: #73551c;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-top: 14px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.msg.error { background: #fff0ef; color: #8b3028; }
+.msg.success { background: #edf7ee; color: #245c47; }
+
+.tabs {
+  display: flex;
+  gap: 7px;
+  overflow: auto;
+  margin: 20px 0;
+}
+.tabs button {
+  background: #edf3ed;
+  color: #315a48;
+  white-space: nowrap;
+}
+.tabs button.active {
+  background: #245c47;
+  color: white;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid #e3eae3;
+  border-radius: 10px;
+  margin: 8px 0;
+  font-size: 13px;
+}
+.row select,.row input {
+  max-width: 48%;
+  padding: 8px;
+  font-size: 12px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.stat {
+  padding: 16px;
+  background: #f2f6f1;
+  border-radius: 12px;
+}
+.stat b {
+  display: block;
+  font-size: 25px;
+}
+.stat span {
+  font-size: 12px;
+  color: #718078;
+}
+.foot {
+  text-align: center;
+  color: #87938a;
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  padding: 20px;
+}
+
+@media(max-width:480px) {
+  .areas { grid-template-columns: 1fr; }
+  .card { padding: 18px; }
+  .hero { padding-top: 12px; }
+}
 </style>
 </head>
+
 <body>
+
 <header class="bar">
   <div class="brand">🌱 Grow Together 2027</div>
-  <button id="adminBtn" type="button" onclick="show('login')">Admin login</button>
+  <button id="adminBtn" type="button" onclick="show('login')">
+    Admin login
+  </button>
 </header>
 
 <main>
-  <section id="home" class="hero">
-    <div class="tag">MALAYSIA OUTREACH &amp; GROWTH</div>
-    <h1>Small steps.<br><em>Growing together.</em></h1>
-    <p class="lead">A simple place to begin a conversation, choose a growth goal and stay connected.</p>
-    <button class="btn" type="button" onclick="show('register')">Get started →</button>
-    <p class="muted">About 2 minutes · Your information is shared with the outreach team only for follow-up.</p>
-  </section>
 
-  <section id="register" class="card hidden">
-    <button class="secondary" type="button" onclick="show('home')">← Back</button>
-    <div class="tag" style="margin-top:20px">YOUR FIRST STEP</div>
-    <h2>Let's get to know you.</h2>
-    <p class="muted">Share only what you're comfortable sharing.</p>
-    <form id="regForm">
-      <label>Full name
-        <input id="name" name="full_name" required maxlength="120" autocomplete="name" placeholder="Your name">
-      </label>
-      <label>WhatsApp number
-        <input id="phone" name="whatsapp" type="tel" required maxlength="30" autocomplete="tel" placeholder="+60 12 345 6789">
-      </label>
-      <div>
-        <b style="font-size:13px">Which areas would you like to grow in?</b>
-        <p class="muted">Select any that matter to you.</p>
-        <div class="areas" id="areas"></div>
+<!-- HOME -->
+
+<section id="home" class="hero">
+  <div class="tag">MALAYSIA OUTREACH &amp; GROWTH</div>
+
+  <h1>
+    Small steps.<br>
+    <em>Growing together.</em>
+  </h1>
+
+  <p class="lead">
+    A simple place to begin a conversation, choose a growth goal
+    and stay connected.
+  </p>
+
+  <button class="btn" type="button" onclick="show('register')">
+    Get started →
+  </button>
+
+  <p class="muted">
+    About 2 minutes · Your information is shared with the outreach
+    team only for follow-up.
+  </p>
+</section>
+
+
+<!-- REGISTRATION -->
+
+<section id="register" class="card hidden">
+
+  <button class="secondary" type="button" onclick="show('home')">
+    ← Back
+  </button>
+
+  <div class="tag" style="margin-top:20px">YOUR FIRST STEP</div>
+
+  <h2>Let's get to know you.</h2>
+
+  <p class="muted">
+    Share only what you're comfortable sharing.
+  </p>
+
+  <form id="regForm">
+
+    <label>
+      Full name
+      <input
+        id="name"
+        name="full_name"
+        required
+        maxlength="120"
+        autocomplete="name"
+        placeholder="Your name">
+    </label>
+
+    <label>
+      WhatsApp number
+      <input
+        id="phone"
+        name="whatsapp"
+        type="tel"
+        required
+        maxlength="30"
+        autocomplete="tel"
+        placeholder="+60 12 345 6789">
+    </label>
+
+    <div>
+      <b style="font-size:13px">
+        Which areas would you like to grow in?
+      </b>
+
+      <p class="muted">
+        Select any that matter to you.
+      </p>
+
+      <div class="areas" id="areas"></div>
+    </div>
+
+    <label>
+      One goal you'd like to work towards
+      <textarea
+        id="goal"
+        name="personal_goal"
+        rows="3"
+        maxlength="2000"
+        placeholder="I'd like to..."></textarea>
+    </label>
+
+    <label>
+      Choose a meeting (optional)
+      <select id="meeting" name="meeting_id">
+        <option value="">I'll decide later</option>
+      </select>
+    </label>
+
+    <label class="consent">
+      <input type="checkbox" id="consent" required>
+      I agree that the outreach team may use my name and WhatsApp
+      number to contact me about follow-up and meetings.
+    </label>
+
+    <button class="btn" id="submitBtn" type="submit">
+      Submit my details
+    </button>
+
+  </form>
+
+  <div id="regMsg" aria-live="polite"></div>
+
+</section>
+
+
+<!-- SUCCESS -->
+
+<section id="success" class="card hidden">
+
+  <h2>Thank you for taking a first step.</h2>
+
+  <p class="muted">
+    Your details have been submitted.
+    The outreach team can follow up with you.
+  </p>
+
+  <button class="btn" type="button" onclick="show('home')">
+    Back to home
+  </button>
+
+</section>
+
+
+<!-- ADMIN LOGIN -->
+
+<section id="login" class="card hidden">
+
+  <button class="secondary" type="button" onclick="show('home')">
+    ← Back
+  </button>
+
+  <h2 style="margin-top:20px">Administrator login</h2>
+
+  <p class="muted">
+    Sign in with your Supabase admin account.
+  </p>
+
+  <form id="loginForm">
+
+    <label>
+      Email
+      <input
+        id="email"
+        type="email"
+        required
+        autocomplete="username">
+    </label>
+
+    <label>
+      Password
+      <input
+        id="password"
+        type="password"
+        required
+        autocomplete="current-password">
+    </label>
+
+    <button class="btn" id="loginBtn" type="submit">
+      Sign in
+    </button>
+
+  </form>
+
+  <div id="loginMsg" aria-live="polite"></div>
+
+</section>
+
+
+<!-- ADMIN DASHBOARD -->
+
+<section id="admin" class="hidden">
+
+  <div class="tag">TEAM WORKSPACE</div>
+
+  <h2>Outreach dashboard</h2>
+
+  <button class="secondary" type="button" onclick="logout()">
+    Sign out
+  </button>
+
+  <div class="tabs">
+
+    <button type="button" class="active"
+      onclick="tab('overview',this)">
+      Overview
+    </button>
+
+    <button type="button"
+      onclick="tab('contacts',this)">
+      Contacts
+    </button>
+
+    <button type="button"
+      onclick="tab('meetings',this)">
+      Meetings
+    </button>
+
+  </div>
+
+  <div id="overview">
+
+    <div class="stats">
+
+      <div class="stat">
+        <b id="total">0</b>
+        <span>Total contacts</span>
       </div>
-      <label>One goal you'd like to work towards
-        <textarea id="goal" name="personal_goal" rows="3" maxlength="2000" placeholder="I'd like to..."></textarea>
-      </label>
-      <label>Choose a meeting (optional)
-        <select id="meeting" name="meeting_id"><option value="">I'll decide later</option></select>
-      </label>
-      <label class="consent">
-        <input type="checkbox" id="consent" required>
-        I agree that the outreach team may use my name and WhatsApp number to contact me about follow-up and meetings.
-      </label>
-      <button class="btn" id="submitBtn" type="submit">Submit my details</button>
-    </form>
-    <div id="regMsg" aria-live="polite"></div>
-  </section>
 
-  <section id="success" class="card hidden">
-    <h2>Thank you for taking a first step.</h2>
-    <p class="muted">Your details have been submitted. The outreach team can follow up with you.</p>
-    <button class="btn" type="button" onclick="show('home')">Back to home</button>
-  </section>
-
-  <section id="login" class="card hidden">
-    <button class="secondary" type="button" onclick="show('home')">← Back</button>
-    <h2 style="margin-top:20px">Administrator login</h2>
-    <p class="muted">Sign in with your Supabase admin account.</p>
-    <form id="loginForm">
-      <label>Email
-        <input id="email" type="email" required autocomplete="username">
-      </label>
-      <label>Password
-        <input id="password" type="password" required autocomplete="current-password">
-      </label>
-      <button class="btn" id="loginBtn" type="submit">Sign in</button>
-    </form>
-    <div id="loginMsg" aria-live="polite"></div>
-  </section>
-
-  <section id="admin" class="hidden">
-    <div class="tag">TEAM WORKSPACE</div>
-    <h2>Outreach dashboard</h2>
-    <button class="secondary" type="button" onclick="logout()">Sign out</button>
-    <div class="tabs">
-      <button type="button" class="active" onclick="tab('overview',this)">Overview</button>
-      <button type="button" onclick="tab('contacts',this)">Contacts</button>
-      <button type="button" onclick="tab('meetings',this)">Meetings</button>
-    </div>
-    <div id="overview">
-      <div class="stats">
-        <div class="stat"><b id="total">0</b><span>Total contacts</span></div>
-        <div class="stat"><b id="meetingCount">0</b><span>Meetings listed</span></div>
+      <div class="stat">
+        <b id="meetingCount">0</b>
+        <span>Meetings listed</span>
       </div>
-      <h3>Journey progress</h3>
-      <div id="stages"></div>
+
     </div>
-    <div id="contacts" class="hidden">
-      <button class="secondary" type="button" onclick="csv()">↓ Export CSV</button>
-      <div id="contactList"></div>
-    </div>
-    <div id="meetings" class="hidden">
-      <h3>Meeting schedule</h3>
-      <p class="muted">Add or edit meeting dates in Supabase Table Editor → meetings.</p>
-      <div id="meetingList"></div>
-    </div>
-  </section>
-  <div id="globalMsg" aria-live="polite"></div>
+
+    <h3>Journey progress</h3>
+
+    <div id="stages"></div>
+
+  </div>
+
+
+  <div id="contacts" class="hidden">
+
+    <button class="secondary" type="button" onclick="csv()">
+      ↓ Export CSV
+    </button>
+
+    <div id="contactList"></div>
+
+  </div>
+
+
+  <div id="meetings" class="hidden">
+
+    <h3>Meeting schedule</h3>
+
+    <p class="muted">
+      Add or edit meeting dates in Supabase Table Editor → meetings.
+    </p>
+
+    <div id="meetingList"></div>
+
+  </div>
+
+</section>
+
+<div id="globalMsg" aria-live="polite"></div>
+
 </main>
-<div class="foot">GROW TOGETHER 2027 · MALAYSIA</div>
 
-<!-- Supabase browser client. The publishable key is designed for browser use;
-     database access must be protected by Supabase RLS policies. -->
+<div class="foot">
+  GROW TOGETHER 2027 · MALAYSIA
+</div>
+
+
+<!-- SUPABASE LIBRARY -->
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
 'use strict';
 
-const SUPABASE_URL = 'https://foobnsfurprcetehveap.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_rg1rqJMsneClXy21xPa34w_yj1HPE4Q';
+/* =====================================
+   1. SUPABASE CONFIGURATION
+===================================== */
+
+const SUPABASE_URL =
+  'https://foobnsfurprcetehveap.supabase.co';
+
+const SUPABASE_PUBLISHABLE_KEY =
+  'sb_publishable_rg1rqJMsneClXy21xPa34w_yj1HPE4Q';
+
+
+/* =====================================
+   2. APPLICATION DATA
+===================================== */
 
 const growthAreas = [
   'Personal growth',
@@ -168,349 +522,919 @@ const growthAreas = [
   'Wellbeing',
   'Faith & values'
 ];
-const journey = ['New Contact', 'Meeting 1', 'Meeting 2', 'Meeting 3', 'Meeting 4'];
+
+const journey = [
+  'New Contact',
+  'Meeting 1',
+  'Meeting 2',
+  'Meeting 3',
+  'Meeting 4'
+];
 
 let db = null;
 let chosen = [];
 let contacts = [];
 let meetings = [];
 
+
+/* =====================================
+   3. GENERAL FUNCTIONS
+===================================== */
+
 window.show = function(id) {
-  document.querySelectorAll('main>section').forEach(section => section.classList.add('hidden'));
+
+  document.querySelectorAll('main>section').forEach(section => {
+    section.classList.add('hidden');
+  });
+
   const target = document.getElementById(id);
+
   if (!target) return;
+
   target.classList.remove('hidden');
+
   clearMessage('globalMsg');
+
   if (id === 'register') {
     clearMessage('regMsg');
     loadMeetings();
   }
-  if (id === 'login') clearMessage('loginMsg');
-  if (id === 'admin') loadAdmin();
+
+  if (id === 'login') {
+    clearMessage('loginMsg');
+  }
+
+  if (id === 'admin') {
+    loadAdmin();
+  }
 };
 
+
 function escapeHtml(value) {
+
   return String(value ?? '').replace(/[&<>"']/g, character => ({
-    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
   }[character]));
+
 }
-function escapeAttr(value) { return escapeHtml(value); }
+
+
+function escapeAttr(value) {
+  return escapeHtml(value);
+}
+
 
 function message(id, text, type = 'error') {
+
   const element = document.getElementById(id);
+
   if (!element) return;
+
   const box = document.createElement('div');
+
   box.className = 'msg ' + type;
   box.textContent = String(text ?? '');
+
   element.replaceChildren(box);
+
 }
+
+
 function clearMessage(id) {
+
   const element = document.getElementById(id);
-  if (element) element.replaceChildren();
+
+  if (element) {
+    element.replaceChildren();
+  }
+
 }
+
 
 function setButtonBusy(button, busy, busyText, normalText) {
+
   button.disabled = busy;
   button.textContent = busy ? busyText : normalText;
+
 }
 
-// Build the growth-area buttons.
-document.getElementById('areas').innerHTML = growthAreas.map(area =>
-  '<button type="button" class="area" data-area="' + escapeAttr(area) + '">' +
-  escapeHtml(area) + '</button>'
-).join('');
+
+/* =====================================
+   4. GROWTH AREA BUTTONS
+===================================== */
+
+document.getElementById('areas').innerHTML =
+  growthAreas.map(area =>
+    '<button type="button" class="area" data-area="' +
+    escapeAttr(area) + '">' +
+    escapeHtml(area) +
+    '</button>'
+  ).join('');
+
 
 document.querySelectorAll('.area').forEach(button => {
+
   button.addEventListener('click', () => {
+
     const area = button.dataset.area;
+
     chosen = chosen.includes(area)
       ? chosen.filter(item => item !== area)
       : [...chosen, area];
+
     button.classList.toggle('on', chosen.includes(area));
+
   });
+
 });
 
-// Initialize the Supabase client.
+
+/* =====================================
+   5. CONNECT TO SUPABASE
+===================================== */
+
 try {
-  if (!window.supabase || typeof window.supabase.createClient !== 'function') {
-    throw new Error('The Supabase browser library did not load. Refresh the page and try again.');
+
+  if (
+    !window.supabase ||
+    typeof window.supabase.createClient !== 'function'
+  ) {
+    throw new Error(
+      'Supabase library did not load. Please refresh the page.'
+    );
   }
-  if (!SUPABASE_URL.startsWith('https://') ||
-      !SUPABASE_PUBLISHABLE_KEY.startsWith('sb_publishable_')) {
-    throw new Error('Supabase URL or publishable key is not configured correctly.');
+
+  if (
+    !SUPABASE_URL.startsWith('https://') ||
+    !SUPABASE_PUBLISHABLE_KEY.startsWith('sb_publishable_')
+  ) {
+    throw new Error(
+      'Supabase URL or publishable key is incorrect.'
+    );
   }
-  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+  db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
+
+  console.log('Supabase connection initialized.');
+
 } catch (error) {
+
   console.error('Supabase initialization error:', error);
+
   db = null;
+
   message('globalMsg', error.message);
+
 }
+
+
+/* =====================================
+   6. LOAD MEETINGS
+===================================== */
 
 async function loadMeetings() {
+
   const select = document.getElementById('meeting');
+
   if (!db) {
-    select.innerHTML = '<option value="">Meetings unavailable</option>';
+
+    select.innerHTML =
+      '<option value="">Meetings unavailable</option>';
+
     return;
+
   }
+
   try {
-    const {data, error} = await db.from('meetings')
+
+    const { data, error } = await db
+      .from('meetings')
       .select('id,title,meeting_date,location')
-      .order('meeting_date', {ascending:true});
+      .order('meeting_date', { ascending: true });
+
     if (error) throw error;
+
     meetings = data || [];
-    select.innerHTML = '<option value="">I\\'ll decide later</option>' +
+
+    select.innerHTML =
+      "<option value=\"\">I'll decide later</option>" +
+
       meetings.map(meeting =>
+
         '<option value="' + escapeAttr(meeting.id) + '">' +
-        escapeHtml(meeting.title) + ' — ' + escapeHtml(meeting.meeting_date) +
-        (meeting.location ? ' · ' + escapeHtml(meeting.location) : '') +
+        escapeHtml(meeting.title) +
+        ' — ' +
+        escapeHtml(meeting.meeting_date) +
+        (meeting.location
+          ? ' · ' + escapeHtml(meeting.location)
+          : '') +
         '</option>'
+
       ).join('');
+
   } catch (error) {
+
     console.error('Meeting load error:', error);
-    select.innerHTML = '<option value="">I\\'ll decide later</option>';
-    message('regMsg', 'Meetings could not be loaded. You can still register. ' + error.message, 'error');
+
+    select.innerHTML =
+      "<option value=\"\">I'll decide later</option>";
+
+    message(
+      'regMsg',
+      'Meetings could not be loaded. You can still register.\n' +
+      error.message,
+      'error'
+    );
+
   }
+
 }
 
-// Participant registration.
-document.getElementById('regForm').addEventListener('submit', async event => {
-  event.preventDefault();
-  clearMessage('regMsg');
 
-  if (!db) {
-    message('regMsg', 'The database connection is unavailable. Refresh the page and try again.');
-    return;
-  }
+/* =====================================
+   7. PARTICIPANT REGISTRATION
+===================================== */
 
-  const fullName = document.getElementById('name').value.trim();
-  const whatsapp = document.getElementById('phone').value.trim();
-  const consentGiven = document.getElementById('consent').checked;
-  const meetingValue = document.getElementById('meeting').value;
+document.getElementById('regForm').addEventListener(
+  'submit',
+  async event => {
 
-  if (!fullName) {
-    message('regMsg', 'Please enter your full name.');
-    document.getElementById('name').focus();
-    return;
-  }
-  if (!whatsapp) {
-    message('regMsg', 'Please enter your WhatsApp number.');
-    document.getElementById('phone').focus();
-    return;
-  }
-  if (whatsapp.length > 30) {
-    message('regMsg', 'Your WhatsApp number must be 30 characters or fewer.');
-    document.getElementById('phone').focus();
-    return;
-  }
-  if (!consentGiven) {
-    message('regMsg', 'Please tick the consent box before submitting.');
-    return;
-  }
+    event.preventDefault();
 
-  const button = document.getElementById('submitBtn');
-  setButtonBusy(button, true, 'Submitting…', 'Submit my details');
+    clearMessage('regMsg');
 
-  try {
-    // Send the consent timestamp explicitly; the INSERT RLS policy requires it.
-    const payload = {
-      full_name: fullName,
-      whatsapp: whatsapp,
-      growth_areas: chosen,
-      personal_goal: document.getElementById('goal').value.trim() || null,
-      meeting_id: meetingValue || null,
-      stage: 'New Contact',
-      consent_at: new Date().toISOString()
-    };
+    if (!db) {
 
-    const {error} = await db
-  .from('outreach_contacts')
-  .insert(payload);
+      message(
+        'regMsg',
+        'Database connection unavailable. Please refresh the page.'
+      );
 
-if (error) {
-  console.error('Registration insert failed:', error);
-  throw error;
-}
-    document.getElementById('regForm').reset();
-    chosen = [];
-    document.querySelectorAll('.area').forEach(areaButton => areaButton.classList.remove('on'));
-    window.show('success');
-  } catch (error) {
-    console.error('Registration error:', error);
-    let detail = error.message || 'Unknown database error';
-    if (error.code === '42501' || /row-level security/i.test(detail)) {
-      detail += ' This is a Supabase Row Level Security policy issue. Check the INSERT policy on public.outreach_contacts.';
+      return;
+
     }
-    message('regMsg', 'Could not save your details: ' + detail);
-  } finally {
-    setButtonBusy(button, false, 'Submitting…', 'Submit my details');
-  }
-});
 
-// Administrator authentication.
-document.getElementById('loginForm').addEventListener('submit', async event => {
-  event.preventDefault();
-  clearMessage('loginMsg');
-  if (!db) {
-    message('loginMsg', 'Database connection unavailable. Refresh the page and try again.');
-    return;
-  }
+    const fullName =
+      document.getElementById('name').value.trim();
 
-  const button = document.getElementById('loginBtn');
-  setButtonBusy(button, true, 'Signing in…', 'Sign in');
+    const whatsapp =
+      document.getElementById('phone').value.trim();
 
-  try {
-    const {error} = await db.auth.signInWithPassword({
-      email: document.getElementById('email').value.trim(),
-      password: document.getElementById('password').value
-    });
-    if (error) throw error;
-    window.show('admin');
-  } catch (error) {
-    console.error('Login error:', error);
-    message('loginMsg', 'Login failed: ' + error.message);
-  } finally {
-    setButtonBusy(button, false, 'Signing in…', 'Sign in');
+    const consentGiven =
+      document.getElementById('consent').checked;
+
+    const meetingValue =
+      document.getElementById('meeting').value;
+
+
+    /* VALIDATION */
+
+    if (fullName.length < 1 || fullName.length > 120) {
+
+      message(
+        'regMsg',
+        'Full name must contain between 1 and 120 characters.'
+      );
+
+      document.getElementById('name').focus();
+
+      return;
+
+    }
+
+    if (whatsapp.length < 5 || whatsapp.length > 30) {
+
+      message(
+        'regMsg',
+        'WhatsApp number must contain between 5 and 30 characters.'
+      );
+
+      document.getElementById('phone').focus();
+
+      return;
+
+    }
+
+    if (!consentGiven) {
+
+      message(
+        'regMsg',
+        'Please agree to the consent statement before submitting.'
+      );
+
+      return;
+
+    }
+
+
+    const button = document.getElementById('submitBtn');
+
+    setButtonBusy(
+      button,
+      true,
+      'Submitting…',
+      'Submit my details'
+    );
+
+
+    try {
+
+      const payload = {
+
+        full_name: fullName,
+
+        whatsapp: whatsapp,
+
+        growth_areas: chosen,
+
+        personal_goal:
+          document.getElementById('goal').value.trim() || null,
+
+        meeting_id: meetingValue || null,
+
+        stage: 'New Contact',
+
+        consent_at: new Date().toISOString()
+
+      };
+
+
+      console.log('Submitting registration:', {
+        full_name: payload.full_name,
+        whatsapp: payload.whatsapp,
+        growth_areas: payload.growth_areas,
+        meeting_id: payload.meeting_id,
+        consent_at: payload.consent_at
+      });
+
+
+      /*
+        IMPORTANT:
+        Do not add .select() or .single() here.
+        Public registration only needs INSERT permission.
+      */
+
+      const { error } = await db
+        .from('outreach_contacts')
+        .insert(payload);
+
+
+      if (error) {
+
+        console.error('Registration insert failed:', {
+          code: error.code,
+          message: error.message,
+          details: error.details,
+          hint: error.hint
+        });
+
+        throw error;
+
+      }
+
+
+      /* SUCCESS */
+
+      document.getElementById('regForm').reset();
+
+      chosen = [];
+
+      document.querySelectorAll('.area').forEach(button => {
+        button.classList.remove('on');
+      });
+
+      window.show('success');
+
+
+    } catch (error) {
+
+      console.error('Registration error:', error);
+
+      let detail =
+        'Error: ' + (error.message || 'Unknown database error');
+
+      if (error.code) {
+        detail += '\nCode: ' + error.code;
+      }
+
+      if (error.details) {
+        detail += '\nDetails: ' + error.details;
+      }
+
+      if (error.hint) {
+        detail += '\nHint: ' + error.hint;
+      }
+
+      if (
+        error.code === '42501' ||
+        /row-level security/i.test(detail)
+      ) {
+
+        detail +=
+          '\n\nThis appears to be a Supabase permission or ' +
+          'Row Level Security issue.';
+
+      }
+
+      message(
+        'regMsg',
+        'Could not save your details:\n' + detail,
+        'error'
+      );
+
+    } finally {
+
+      setButtonBusy(
+        button,
+        false,
+        'Submitting…',
+        'Submit my details'
+      );
+
+    }
+
   }
-});
+);
+
+
+/* =====================================
+   8. ADMINISTRATOR LOGIN
+===================================== */
+
+document.getElementById('loginForm').addEventListener(
+  'submit',
+  async event => {
+
+    event.preventDefault();
+
+    clearMessage('loginMsg');
+
+    if (!db) {
+
+      message(
+        'loginMsg',
+        'Database connection unavailable. Please refresh.'
+      );
+
+      return;
+
+    }
+
+    const button = document.getElementById('loginBtn');
+
+    setButtonBusy(
+      button,
+      true,
+      'Signing in…',
+      'Sign in'
+    );
+
+    try {
+
+      const { error } = await db.auth.signInWithPassword({
+
+        email:
+          document.getElementById('email').value.trim(),
+
+        password:
+          document.getElementById('password').value
+
+      });
+
+      if (error) throw error;
+
+      window.show('admin');
+
+    } catch (error) {
+
+      console.error('Login error:', error);
+
+      message(
+        'loginMsg',
+        'Login failed: ' + error.message
+      );
+
+    } finally {
+
+      setButtonBusy(
+        button,
+        false,
+        'Signing in…',
+        'Sign in'
+      );
+
+    }
+
+  }
+);
+
+
+/* =====================================
+   9. ADMIN DASHBOARD
+===================================== */
 
 async function loadAdmin() {
+
   if (!db) {
-    message('globalMsg', 'Database connection unavailable.');
+
+    message(
+      'globalMsg',
+      'Database connection unavailable.'
+    );
+
     window.show('login');
+
     return;
+
   }
 
   try {
-    const {data: userData, error: userError} = await db.auth.getUser();
+
+    /* CHECK AUTHENTICATED USER */
+
+    const {
+      data: userData,
+      error: userError
+    } = await db.auth.getUser();
+
     if (userError) throw userError;
+
     if (!userData.user) {
+
       window.show('login');
+
       return;
+
     }
 
-    const {data: admin, error: adminError} = await db
+
+    /* VERIFY ADMIN PERMISSION */
+
+    const {
+      data: admin,
+      error: adminError
+    } = await db
       .from('admin_users')
       .select('user_id')
       .eq('user_id', userData.user.id)
       .maybeSingle();
 
     if (adminError) throw adminError;
+
     if (!admin) {
+
       await db.auth.signOut();
+
       window.show('login');
-      message('loginMsg', 'This account does not have administrator permission.');
+
+      message(
+        'loginMsg',
+        'This account does not have administrator permission.'
+      );
+
       return;
+
     }
 
+
+    /* LOAD CONTACTS AND MEETINGS */
+
     const [contactResult, meetingResult] = await Promise.all([
-      db.from('outreach_contacts').select('*').order('created_at', {ascending:false}),
-      db.from('meetings').select('*').order('meeting_date', {ascending:true})
+
+      db
+        .from('outreach_contacts')
+        .select('*')
+        .order('created_at', { ascending: false }),
+
+      db
+        .from('meetings')
+        .select('*')
+        .order('meeting_date', { ascending: true })
+
     ]);
+
     if (contactResult.error) throw contactResult.error;
+
     if (meetingResult.error) throw meetingResult.error;
 
     contacts = contactResult.data || [];
+
     meetings = meetingResult.data || [];
 
-    document.getElementById('total').textContent = contacts.length;
-    document.getElementById('meetingCount').textContent = meetings.length;
 
-    document.getElementById('stages').innerHTML = journey.map(stage =>
-      '<div class="row"><span>' + escapeHtml(stage) + '</span><b>' +
-      contacts.filter(contact => contact.stage === stage).length + '</b></div>'
-    ).join('');
+    /* UPDATE STATISTICS */
 
-    document.getElementById('contactList').innerHTML = contacts.map(contact =>
-      '<article class="card">' +
-      '<b>' + escapeHtml(contact.full_name) + '</b>' +
-      '<small style="display:block;color:#78867d">' +
-      escapeHtml(contact.whatsapp) + ' · ' + escapeHtml((contact.created_at || '').slice(0,10)) +
-      '</small>' +
-      '<p class="muted">Growth areas: ' + escapeHtml((contact.growth_areas || []).join(', ')) + '</p>' +
-      '<p class="muted">Goal: ' + escapeHtml(contact.personal_goal || '—') + '</p>' +
-      '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
-      '<select data-stage="' + escapeAttr(contact.id) + '">' +
-      journey.map(stage => '<option value="' + escapeAttr(stage) + '"' +
-        (stage === contact.stage ? ' selected' : '') + '>' + escapeHtml(stage) + '</option>').join('') +
-      '</select>' +
-      '<input data-owner="' + escapeAttr(contact.id) + '" placeholder="Follow-up owner" value="' +
-      escapeAttr(contact.follow_up_owner || '') + '" style="max-width:180px">' +
-      '</div></article>'
-    ).join('') || '<p class="muted">No contacts yet.</p>';
+    document.getElementById('total').textContent =
+      contacts.length;
 
-    document.querySelectorAll('[data-stage]').forEach(element =>
-      element.addEventListener('change', () =>
-        updateContact(element.dataset.stage, {stage:element.value})
-      )
-    );
-    document.querySelectorAll('[data-owner]').forEach(element =>
-      element.addEventListener('change', () =>
-        updateContact(element.dataset.owner, {follow_up_owner:element.value})
-      )
-    );
+    document.getElementById('meetingCount').textContent =
+      meetings.length;
 
-    document.getElementById('meetingList').innerHTML = meetings.map(meeting =>
-      '<div class="row"><span>' + escapeHtml(meeting.title) + '</span><b>' +
-      escapeHtml(meeting.meeting_date) + '</b></div>'
-    ).join('') || '<p class="muted">No meetings added yet.</p>';
+
+    /* JOURNEY PROGRESS */
+
+    document.getElementById('stages').innerHTML =
+      journey.map(stage =>
+
+        '<div class="row">' +
+        '<span>' + escapeHtml(stage) + '</span>' +
+        '<b>' +
+        contacts.filter(contact => contact.stage === stage).length +
+        '</b>' +
+        '</div>'
+
+      ).join('');
+
+
+    /* CONTACT LIST */
+
+    document.getElementById('contactList').innerHTML =
+
+      contacts.map(contact =>
+
+        '<article class="card">' +
+
+        '<b>' +
+        escapeHtml(contact.full_name) +
+        '</b>' +
+
+        '<small style="display:block;color:#78867d">' +
+        escapeHtml(contact.whatsapp) +
+        ' · ' +
+        escapeHtml((contact.created_at || '').slice(0, 10)) +
+        '</small>' +
+
+        '<p class="muted">Growth areas: ' +
+        escapeHtml(
+          (contact.growth_areas || []).join(', ')
+        ) +
+        '</p>' +
+
+        '<p class="muted">Goal: ' +
+        escapeHtml(contact.personal_goal || '—') +
+        '</p>' +
+
+        '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+
+        '<select data-stage="' +
+        escapeAttr(contact.id) +
+        '">' +
+
+        journey.map(stage =>
+
+          '<option value="' +
+          escapeAttr(stage) +
+          '"' +
+          (stage === contact.stage ? ' selected' : '') +
+          '>' +
+          escapeHtml(stage) +
+          '</option>'
+
+        ).join('') +
+
+        '</select>' +
+
+        '<input data-owner="' +
+        escapeAttr(contact.id) +
+        '" placeholder="Follow-up owner" value="' +
+        escapeAttr(contact.follow_up_owner || '') +
+        '" style="max-width:180px">' +
+
+        '</div>' +
+
+        '</article>'
+
+      ).join('') || '<p class="muted">No contacts yet.</p>';
+
+
+    /* STAGE UPDATE LISTENERS */
+
+    document.querySelectorAll('[data-stage]').forEach(element => {
+
+      element.addEventListener('change', () => {
+
+        updateContact(
+          element.dataset.stage,
+          { stage: element.value }
+        );
+
+      });
+
+    });
+
+
+    /* FOLLOW-UP OWNER LISTENERS */
+
+    document.querySelectorAll('[data-owner]').forEach(element => {
+
+      element.addEventListener('change', () => {
+
+        updateContact(
+          element.dataset.owner,
+          { follow_up_owner: element.value }
+        );
+
+      });
+
+    });
+
+
+    /* MEETING LIST */
+
+    document.getElementById('meetingList').innerHTML =
+
+      meetings.map(meeting =>
+
+        '<div class="row">' +
+
+        '<span>' +
+        escapeHtml(meeting.title) +
+        '</span>' +
+
+        '<b>' +
+        escapeHtml(meeting.meeting_date) +
+        '</b>' +
+
+        '</div>'
+
+      ).join('') || '<p class="muted">No meetings added yet.</p>';
+
 
   } catch (error) {
+
     console.error('Dashboard load error:', error);
-    message('globalMsg', 'Could not load dashboard: ' + error.message);
+
+    message(
+      'globalMsg',
+      'Could not load dashboard: ' + error.message
+    );
+
   }
+
 }
+
+
+/* =====================================
+   10. UPDATE CONTACT
+===================================== */
 
 async function updateContact(id, changes) {
+
   try {
-    const {error} = await db.from('outreach_contacts')
-      .update(changes).eq('id', id);
+
+    const { error } = await db
+      .from('outreach_contacts')
+      .update(changes)
+      .eq('id', id);
+
     if (error) throw error;
+
     await loadAdmin();
+
   } catch (error) {
+
     console.error('Contact update error:', error);
-    message('globalMsg', 'Could not update contact: ' + error.message);
+
+    message(
+      'globalMsg',
+      'Could not update contact: ' + error.message
+    );
+
   }
+
 }
+
+
+/* =====================================
+   11. DASHBOARD TABS
+===================================== */
 
 window.tab = function(id, button) {
-  ['overview','contacts','meetings'].forEach(name => {
-    document.getElementById(name).classList.toggle('hidden', name !== id);
+
+  ['overview', 'contacts', 'meetings'].forEach(name => {
+
+    document.getElementById(name)
+      .classList.toggle('hidden', name !== id);
+
   });
-  document.querySelectorAll('.tabs button').forEach(tabButton => tabButton.classList.remove('active'));
+
+  document.querySelectorAll('.tabs button').forEach(tabButton => {
+
+    tabButton.classList.remove('active');
+
+  });
+
   button.classList.add('active');
+
 };
+
+
+/* =====================================
+   12. LOGOUT
+===================================== */
 
 window.logout = async function() {
-  if (db) await db.auth.signOut();
+
+  if (db) {
+
+    const { error } = await db.auth.signOut();
+
+    if (error) {
+      console.error('Logout error:', error);
+    }
+
+  }
+
   window.show('home');
+
 };
+
+
+/* =====================================
+   13. EXPORT CONTACTS TO CSV
+===================================== */
 
 window.csv = function() {
-  const keys = ['full_name','whatsapp','growth_areas','stage','follow_up_owner','personal_goal','created_at'];
-  const lines = [
-    keys.join(','),
-    ...contacts.map(contact => keys.map(key => {
-      const value = Array.isArray(contact[key]) ? contact[key].join('; ') : (contact[key] ?? '');
-      return '"' + String(value).replaceAll('"','""') + '"';
-    }).join(','))
+
+  const keys = [
+    'full_name',
+    'whatsapp',
+    'growth_areas',
+    'stage',
+    'follow_up_owner',
+    'personal_goal',
+    'created_at'
   ];
-  const file = new Blob([lines.join('\n')], {type:'text/csv;charset=utf-8;'});
+
+  const lines = [
+
+    keys.join(','),
+
+    ...contacts.map(contact =>
+
+      keys.map(key => {
+
+        const value = Array.isArray(contact[key])
+          ? contact[key].join('; ')
+          : (contact[key] ?? '');
+
+        return '"' +
+          String(value).replaceAll('"', '""') +
+          '"';
+
+      }).join(',')
+
+    )
+
+  ];
+
+  const file = new Blob(
+    ['\uFEFF' + lines.join('\n')],
+    { type: 'text/csv;charset=utf-8;' }
+  );
+
   const url = URL.createObjectURL(file);
+
   const link = document.createElement('a');
+
   link.href = url;
+
   link.download = 'grow-together-contacts.csv';
+
   document.body.appendChild(link);
+
   link.click();
+
   link.remove();
-  URL.revokeObjectURL(url);
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+
 };
 
-// Reflect the current authentication state in the header.
+
+/* =====================================
+   14. AUTHENTICATION STATE
+===================================== */
+
 if (db) {
+
   db.auth.onAuthStateChange((_event, session) => {
-    document.getElementById('adminBtn').textContent = session ? 'Admin' : 'Admin login';
+
+    document.getElementById('adminBtn').textContent =
+      session ? 'Admin' : 'Admin login';
+
   });
+
 }
+
 </script>
+
 </body>
 </html>
