@@ -35,6 +35,8 @@ textarea{resize:vertical}
 .consent{display:flex;align-items:flex-start;font-weight:450;line-height:1.5}
 .consent input{width:auto;margin:3px 7px 0 0}
 .msg{padding:12px;background:#fff3d9;color:#73551c;border-radius:10px;font-size:13px;margin-top:14px;overflow-wrap:anywhere}
+.msg.error{background:#fff0ef;color:#8b3028}
+.msg.success{background:#edf7ee;color:#245c47}
 .tabs{display:flex;gap:7px;overflow:auto;margin:20px 0}
 .tabs button{background:#edf3ed;color:#315a48}
 .tabs button.active{background:#245c47;color:#fff}
@@ -51,94 +53,110 @@ textarea{resize:vertical}
 </head>
 <body>
 <header class="bar">
-<div class="brand">🌱 Grow Together 2027</div>
-<button id="adminBtn" type="button" onclick="show('login')">Admin login</button>
+  <div class="brand">🌱 Grow Together 2027</div>
+  <button id="adminBtn" type="button" onclick="show('login')">Admin login</button>
 </header>
+
 <main>
-<section id="home" class="hero">
-<div class="tag">MALAYSIA OUTREACH &amp; GROWTH</div>
-<h1>Small steps.<br><em>Growing together.</em></h1>
-<p class="lead">A simple place to begin a conversation, choose a growth goal and stay connected.</p>
-<button class="btn" type="button" onclick="show('register')">Get started →</button>
-<p class="muted">About 2 minutes · Your information is shared with the outreach team only for follow-up.</p>
-</section>
+  <section id="home" class="hero">
+    <div class="tag">MALAYSIA OUTREACH &amp; GROWTH</div>
+    <h1>Small steps.<br><em>Growing together.</em></h1>
+    <p class="lead">A simple place to begin a conversation, choose a growth goal and stay connected.</p>
+    <button class="btn" type="button" onclick="show('register')">Get started →</button>
+    <p class="muted">About 2 minutes · Your information is shared with the outreach team only for follow-up.</p>
+  </section>
 
-<section id="register" class="card hidden">
-<button class="secondary" type="button" onclick="show('home')">← Back</button>
-<div class="tag" style="margin-top:20px">YOUR FIRST STEP</div>
-<h2>Let's get to know you.</h2>
-<p class="muted">Share only what you're comfortable sharing.</p>
-<form id="regForm">
-<label>Full name<input id="name" required maxlength="120" placeholder="Your name"></label>
-<label>WhatsApp number<input id="phone" required maxlength="30" placeholder="+60 12 345 6789"></label>
-<div>
-<b style="font-size:13px">Which areas would you like to grow in?</b>
-<p class="muted">Select any that matter to you.</p>
-<div class="areas" id="areas"></div>
-</div>
-<label>One goal you'd like to work towards<textarea id="goal" rows="3" placeholder="I'd like to..."></textarea></label>
-<label>Choose a meeting (optional)<select id="meeting"><option value="">I'll decide later</option></select></label>
-<label class="consent"><input type="checkbox" id="consent" required> I agree that the outreach team may use my name and WhatsApp number to contact me about follow-up and meetings.</label>
-<button class="btn" id="submitBtn" type="submit">Submit my details</button>
-</form>
-<div id="regMsg" aria-live="polite"></div>
-</section>
+  <section id="register" class="card hidden">
+    <button class="secondary" type="button" onclick="show('home')">← Back</button>
+    <div class="tag" style="margin-top:20px">YOUR FIRST STEP</div>
+    <h2>Let's get to know you.</h2>
+    <p class="muted">Share only what you're comfortable sharing.</p>
+    <form id="regForm">
+      <label>Full name
+        <input id="name" name="full_name" required maxlength="120" autocomplete="name" placeholder="Your name">
+      </label>
+      <label>WhatsApp number
+        <input id="phone" name="whatsapp" type="tel" required maxlength="30" autocomplete="tel" placeholder="+60 12 345 6789">
+      </label>
+      <div>
+        <b style="font-size:13px">Which areas would you like to grow in?</b>
+        <p class="muted">Select any that matter to you.</p>
+        <div class="areas" id="areas"></div>
+      </div>
+      <label>One goal you'd like to work towards
+        <textarea id="goal" name="personal_goal" rows="3" maxlength="2000" placeholder="I'd like to..."></textarea>
+      </label>
+      <label>Choose a meeting (optional)
+        <select id="meeting" name="meeting_id"><option value="">I'll decide later</option></select>
+      </label>
+      <label class="consent">
+        <input type="checkbox" id="consent" required>
+        I agree that the outreach team may use my name and WhatsApp number to contact me about follow-up and meetings.
+      </label>
+      <button class="btn" id="submitBtn" type="submit">Submit my details</button>
+    </form>
+    <div id="regMsg" aria-live="polite"></div>
+  </section>
 
-<section id="success" class="card hidden">
-<h2>Thank you for taking a first step.</h2>
-<p class="muted">Your details have been submitted. The outreach team can follow up with you.</p>
-<button class="btn" type="button" onclick="show('home')">Back to home</button>
-</section>
+  <section id="success" class="card hidden">
+    <h2>Thank you for taking a first step.</h2>
+    <p class="muted">Your details have been submitted. The outreach team can follow up with you.</p>
+    <button class="btn" type="button" onclick="show('home')">Back to home</button>
+  </section>
 
-<section id="login" class="card hidden">
-<button class="secondary" type="button" onclick="show('home')">← Back</button>
-<h2 style="margin-top:20px">Administrator login</h2>
-<p class="muted">Sign in with your Supabase admin account.</p>
-<form id="loginForm">
-<label>Email<input id="email" type="email" required autocomplete="username"></label>
-<label>Password<input id="password" type="password" required autocomplete="current-password"></label>
-<button class="btn" id="loginBtn" type="submit">Sign in</button>
-</form>
-<div id="loginMsg" aria-live="polite"></div>
-</section>
+  <section id="login" class="card hidden">
+    <button class="secondary" type="button" onclick="show('home')">← Back</button>
+    <h2 style="margin-top:20px">Administrator login</h2>
+    <p class="muted">Sign in with your Supabase admin account.</p>
+    <form id="loginForm">
+      <label>Email
+        <input id="email" type="email" required autocomplete="username">
+      </label>
+      <label>Password
+        <input id="password" type="password" required autocomplete="current-password">
+      </label>
+      <button class="btn" id="loginBtn" type="submit">Sign in</button>
+    </form>
+    <div id="loginMsg" aria-live="polite"></div>
+  </section>
 
-<section id="admin" class="hidden">
-<div class="tag">TEAM WORKSPACE</div>
-<h2>Outreach dashboard</h2>
-<button class="secondary" type="button" onclick="logout()">Sign out</button>
-<div class="tabs">
-<button type="button" class="active" onclick="tab('overview',this)">Overview</button>
-<button type="button" onclick="tab('contacts',this)">Contacts</button>
-<button type="button" onclick="tab('meetings',this)">Meetings</button>
-</div>
-<div id="overview">
-<div class="stats">
-<div class="stat"><b id="total">0</b><span>Total contacts</span></div>
-<div class="stat"><b id="meetingCount">0</b><span>Meetings listed</span></div>
-</div>
-<h3>Journey progress</h3>
-<div id="stages"></div>
-</div>
-<div id="contacts" class="hidden">
-<button class="secondary" type="button" onclick="csv()">↓ Export CSV</button>
-<div id="contactList"></div>
-</div>
-<div id="meetings" class="hidden">
-<h3>Meeting schedule</h3>
-<p class="muted">Add or edit meeting dates in Supabase Table Editor → meetings.</p>
-<div id="meetingList"></div>
-</div>
-</section>
-<div id="globalMsg" aria-live="polite"></div>
+  <section id="admin" class="hidden">
+    <div class="tag">TEAM WORKSPACE</div>
+    <h2>Outreach dashboard</h2>
+    <button class="secondary" type="button" onclick="logout()">Sign out</button>
+    <div class="tabs">
+      <button type="button" class="active" onclick="tab('overview',this)">Overview</button>
+      <button type="button" onclick="tab('contacts',this)">Contacts</button>
+      <button type="button" onclick="tab('meetings',this)">Meetings</button>
+    </div>
+    <div id="overview">
+      <div class="stats">
+        <div class="stat"><b id="total">0</b><span>Total contacts</span></div>
+        <div class="stat"><b id="meetingCount">0</b><span>Meetings listed</span></div>
+      </div>
+      <h3>Journey progress</h3>
+      <div id="stages"></div>
+    </div>
+    <div id="contacts" class="hidden">
+      <button class="secondary" type="button" onclick="csv()">↓ Export CSV</button>
+      <div id="contactList"></div>
+    </div>
+    <div id="meetings" class="hidden">
+      <h3>Meeting schedule</h3>
+      <p class="muted">Add or edit meeting dates in Supabase Table Editor → meetings.</p>
+      <div id="meetingList"></div>
+    </div>
+  </section>
+  <div id="globalMsg" aria-live="polite"></div>
 </main>
 <div class="foot">GROW TOGETHER 2027 · MALAYSIA</div>
 
-<!-- Load Supabase browser library before the application code. -->
+<!-- Supabase browser client. The publishable key is designed for browser use;
+     database access must be protected by Supabase RLS policies. -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 'use strict';
 
-// SUPABASE CONFIGURATION
 const SUPABASE_URL = 'https://foobnsfurprcetehveap.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_rg1rqJMsneClXy21xPa34w_yj1HPE4Q';
 
@@ -150,69 +168,84 @@ const growthAreas = [
   'Wellbeing',
   'Faith & values'
 ];
-const journey = ['New Contact','Meeting 1','Meeting 2','Meeting 3','Meeting 4'];
+const journey = ['New Contact', 'Meeting 1', 'Meeting 2', 'Meeting 3', 'Meeting 4'];
 
 let db = null;
 let chosen = [];
 let contacts = [];
 let meetings = [];
 
-// Basic navigation works even if Supabase fails to load.
 window.show = function(id) {
-  document.querySelectorAll('main>section').forEach(s => s.classList.add('hidden'));
+  document.querySelectorAll('main>section').forEach(section => section.classList.add('hidden'));
   const target = document.getElementById(id);
   if (!target) return;
   target.classList.remove('hidden');
-  if (id === 'register') loadMeetings();
+  clearMessage('globalMsg');
+  if (id === 'register') {
+    clearMessage('regMsg');
+    loadMeetings();
+  }
+  if (id === 'login') clearMessage('loginMsg');
   if (id === 'admin') loadAdmin();
 };
 
-function message(id, text) {
-  const el = document.getElementById(id);
-  if (el) el.innerHTML = '<div class="msg">' + escapeHtml(text) + '</div>';
-}
-
 function escapeHtml(value) {
-  return String(value ?? '').replace(/[&<>"']/g, c => ({
-    '&':'&amp;',
-    '<':'&lt;',
-    '>':'&gt;',
-    '"':'&quot;',
-    "'":'&#39;'
-  }[c]));
+  return String(value ?? '').replace(/[&<>"']/g, character => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+  }[character]));
+}
+function escapeAttr(value) { return escapeHtml(value); }
+
+function message(id, text, type = 'error') {
+  const element = document.getElementById(id);
+  if (!element) return;
+  const box = document.createElement('div');
+  box.className = 'msg ' + type;
+  box.textContent = String(text ?? '');
+  element.replaceChildren(box);
+}
+function clearMessage(id) {
+  const element = document.getElementById(id);
+  if (element) element.replaceChildren();
 }
 
-function escapeAttr(value) {
-  return escapeHtml(value);
+function setButtonBusy(button, busy, busyText, normalText) {
+  button.disabled = busy;
+  button.textContent = busy ? busyText : normalText;
 }
 
-// Render growth-area selection buttons.
-document.getElementById('areas').innerHTML = growthAreas.map(a =>
-  '<button type="button" class="area" data-area="' + escapeAttr(a) + '">' + escapeHtml(a) + '</button>'
+// Build the growth-area buttons.
+document.getElementById('areas').innerHTML = growthAreas.map(area =>
+  '<button type="button" class="area" data-area="' + escapeAttr(area) + '">' +
+  escapeHtml(area) + '</button>'
 ).join('');
 
 document.querySelectorAll('.area').forEach(button => {
   button.addEventListener('click', () => {
     const area = button.dataset.area;
     chosen = chosen.includes(area)
-      ? chosen.filter(x => x !== area)
+      ? chosen.filter(item => item !== area)
       : [...chosen, area];
-    button.classList.toggle('on');
+    button.classList.toggle('on', chosen.includes(area));
   });
 });
 
-// Initialize Supabase without preventing navigation if the CDN is unavailable.
+// Initialize the Supabase client.
 try {
   if (!window.supabase || typeof window.supabase.createClient !== 'function') {
-    throw new Error('Supabase library did not load. Please refresh and try again.');
+    throw new Error('The Supabase browser library did not load. Refresh the page and try again.');
+  }
+  if (!SUPABASE_URL.startsWith('https://') ||
+      !SUPABASE_PUBLISHABLE_KEY.startsWith('sb_publishable_')) {
+    throw new Error('Supabase URL or publishable key is not configured correctly.');
   }
   db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 } catch (error) {
   console.error('Supabase initialization error:', error);
   db = null;
+  message('globalMsg', error.message);
 }
 
-// Populate optional meeting list.
 async function loadMeetings() {
   const select = document.getElementById('meeting');
   if (!db) {
@@ -221,72 +254,117 @@ async function loadMeetings() {
   }
   try {
     const {data, error} = await db.from('meetings')
-      .select('*').order('meeting_date');
+      .select('id,title,meeting_date,location')
+      .order('meeting_date', {ascending:true});
     if (error) throw error;
     meetings = data || [];
-    select.innerHTML = '<option value="">I\'ll decide later</option>' +
-      meetings.map(m =>
-        '<option value="' + escapeAttr(m.id) + '">' +
-        escapeHtml(m.title) + ' — ' + escapeHtml(m.meeting_date) +
-        (m.location ? ' · ' + escapeHtml(m.location) : '') +
+    select.innerHTML = '<option value="">I\\'ll decide later</option>' +
+      meetings.map(meeting =>
+        '<option value="' + escapeAttr(meeting.id) + '">' +
+        escapeHtml(meeting.title) + ' — ' + escapeHtml(meeting.meeting_date) +
+        (meeting.location ? ' · ' + escapeHtml(meeting.location) : '') +
         '</option>'
       ).join('');
   } catch (error) {
-    console.error(error);
-    select.innerHTML = '<option value="">Meetings unavailable</option>';
-    message('regMsg', 'Could not load meetings: ' + error.message);
+    console.error('Meeting load error:', error);
+    select.innerHTML = '<option value="">I\\'ll decide later</option>';
+    message('regMsg', 'Meetings could not be loaded. You can still register. ' + error.message, 'error');
   }
 }
 
 // Participant registration.
 document.getElementById('regForm').addEventListener('submit', async event => {
   event.preventDefault();
+  clearMessage('regMsg');
+
   if (!db) {
-    message('regMsg', 'The database connection is unavailable. Please refresh and try again.');
+    message('regMsg', 'The database connection is unavailable. Refresh the page and try again.');
+    return;
+  }
+
+  const fullName = document.getElementById('name').value.trim();
+  const whatsapp = document.getElementById('phone').value.trim();
+  const consentGiven = document.getElementById('consent').checked;
+  const meetingValue = document.getElementById('meeting').value;
+
+  if (!fullName) {
+    message('regMsg', 'Please enter your full name.');
+    document.getElementById('name').focus();
+    return;
+  }
+  if (!whatsapp) {
+    message('regMsg', 'Please enter your WhatsApp number.');
+    document.getElementById('phone').focus();
+    return;
+  }
+  if (whatsapp.length > 30) {
+    message('regMsg', 'Your WhatsApp number must be 30 characters or fewer.');
+    document.getElementById('phone').focus();
+    return;
+  }
+  if (!consentGiven) {
+    message('regMsg', 'Please tick the consent box before submitting.');
     return;
   }
 
   const button = document.getElementById('submitBtn');
-  button.disabled = true;
-  button.textContent = 'Submitting…';
+  setButtonBusy(button, true, 'Submitting…', 'Submit my details');
 
   try {
-    const {error} = await db.from('outreach_contacts').insert({
-      full_name: document.getElementById('name').value.trim(),
-      whatsapp: document.getElementById('phone').value.trim(),
+    // Send the consent timestamp explicitly; the INSERT RLS policy requires it.
+    const payload = {
+      full_name: fullName,
+      whatsapp: whatsapp,
       growth_areas: chosen,
-      personal_goal: document.getElementById('goal').value.trim(),
-      meeting_id: document.getElementById('meeting').value || null,
+      personal_goal: document.getElementById('goal').value.trim() || null,
+      meeting_id: meetingValue || null,
       stage: 'New Contact',
       consent_at: new Date().toISOString()
-    });
+    };
 
-    if (error) throw error;
+    const {data, error} = await db
+      .from('outreach_contacts')
+      .insert(payload)
+      .select('id')
+      .single();
+
+    if (error) {
+      console.error('Registration insert failed:', {
+        code: error.code,
+        message: error.message,
+        details: error.details,
+        hint: error.hint
+      });
+      throw error;
+    }
 
     document.getElementById('regForm').reset();
     chosen = [];
-    document.querySelectorAll('.area').forEach(x => x.classList.remove('on'));
+    document.querySelectorAll('.area').forEach(areaButton => areaButton.classList.remove('on'));
     window.show('success');
   } catch (error) {
-    console.error(error);
-    message('regMsg', 'Could not save your details: ' + error.message);
+    console.error('Registration error:', error);
+    let detail = error.message || 'Unknown database error';
+    if (error.code === '42501' || /row-level security/i.test(detail)) {
+      detail += ' This is a Supabase Row Level Security policy issue. Check the INSERT policy on public.outreach_contacts.';
+    }
+    message('regMsg', 'Could not save your details: ' + detail);
   } finally {
-    button.disabled = false;
-    button.textContent = 'Submit my details';
+    setButtonBusy(button, false, 'Submitting…', 'Submit my details');
   }
 });
 
 // Administrator authentication.
 document.getElementById('loginForm').addEventListener('submit', async event => {
   event.preventDefault();
+  clearMessage('loginMsg');
   if (!db) {
-    message('loginMsg', 'Database connection unavailable. Please refresh and try again.');
+    message('loginMsg', 'Database connection unavailable. Refresh the page and try again.');
     return;
   }
 
   const button = document.getElementById('loginBtn');
-  button.disabled = true;
-  button.textContent = 'Signing in…';
+  setButtonBusy(button, true, 'Signing in…', 'Sign in');
 
   try {
     const {error} = await db.auth.signInWithPassword({
@@ -296,15 +374,13 @@ document.getElementById('loginForm').addEventListener('submit', async event => {
     if (error) throw error;
     window.show('admin');
   } catch (error) {
-    console.error(error);
+    console.error('Login error:', error);
     message('loginMsg', 'Login failed: ' + error.message);
   } finally {
-    button.disabled = false;
-    button.textContent = 'Sign in';
+    setButtonBusy(button, false, 'Signing in…', 'Sign in');
   }
 });
 
-// Verify that the signed-in user is an administrator before loading contacts.
 async function loadAdmin() {
   if (!db) {
     message('globalMsg', 'Database connection unavailable.');
@@ -314,7 +390,8 @@ async function loadAdmin() {
 
   try {
     const {data: userData, error: userError} = await db.auth.getUser();
-    if (userError || !userData.user) {
+    if (userError) throw userError;
+    if (!userData.user) {
       window.show('login');
       return;
     }
@@ -335,9 +412,8 @@ async function loadAdmin() {
 
     const [contactResult, meetingResult] = await Promise.all([
       db.from('outreach_contacts').select('*').order('created_at', {ascending:false}),
-      db.from('meetings').select('*').order('meeting_date')
+      db.from('meetings').select('*').order('meeting_date', {ascending:true})
     ]);
-
     if (contactResult.error) throw contactResult.error;
     if (meetingResult.error) throw meetingResult.error;
 
@@ -349,43 +425,45 @@ async function loadAdmin() {
 
     document.getElementById('stages').innerHTML = journey.map(stage =>
       '<div class="row"><span>' + escapeHtml(stage) + '</span><b>' +
-      contacts.filter(c => c.stage === stage).length + '</b></div>'
+      contacts.filter(contact => contact.stage === stage).length + '</b></div>'
     ).join('');
 
-    document.getElementById('contactList').innerHTML =
-      contacts.map(c =>
-        '<article class="card">' +
-        '<b>' + escapeHtml(c.full_name) + '</b>' +
-        '<small style="display:block;color:#78867d">' +
-        escapeHtml(c.whatsapp) + ' · ' + escapeHtml((c.created_at || '').slice(0,10)) +
-        '</small>' +
-        '<p class="muted">Growth areas: ' + escapeHtml((c.growth_areas || []).join(', ')) + '</p>' +
-        '<p class="muted">Goal: ' + escapeHtml(c.personal_goal || '—') + '</p>' +
-        '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
-        '<select data-stage="' + escapeAttr(c.id) + '">' +
-        journey.map(s => '<option value="' + escapeAttr(s) + '"' +
-          (s === c.stage ? ' selected' : '') + '>' + escapeHtml(s) + '</option>').join('') +
-        '</select>' +
-        '<input data-owner="' + escapeAttr(c.id) + '" placeholder="Follow-up owner" value="' +
-        escapeAttr(c.follow_up_owner || '') + '" style="max-width:180px">' +
-        '</div></article>'
-      ).join('') || '<p class="muted">No contacts yet.</p>';
+    document.getElementById('contactList').innerHTML = contacts.map(contact =>
+      '<article class="card">' +
+      '<b>' + escapeHtml(contact.full_name) + '</b>' +
+      '<small style="display:block;color:#78867d">' +
+      escapeHtml(contact.whatsapp) + ' · ' + escapeHtml((contact.created_at || '').slice(0,10)) +
+      '</small>' +
+      '<p class="muted">Growth areas: ' + escapeHtml((contact.growth_areas || []).join(', ')) + '</p>' +
+      '<p class="muted">Goal: ' + escapeHtml(contact.personal_goal || '—') + '</p>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+      '<select data-stage="' + escapeAttr(contact.id) + '">' +
+      journey.map(stage => '<option value="' + escapeAttr(stage) + '"' +
+        (stage === contact.stage ? ' selected' : '') + '>' + escapeHtml(stage) + '</option>').join('') +
+      '</select>' +
+      '<input data-owner="' + escapeAttr(contact.id) + '" placeholder="Follow-up owner" value="' +
+      escapeAttr(contact.follow_up_owner || '') + '" style="max-width:180px">' +
+      '</div></article>'
+    ).join('') || '<p class="muted">No contacts yet.</p>';
 
-    document.querySelectorAll('[data-stage]').forEach(el =>
-      el.addEventListener('change', () => updateContact(el.dataset.stage, {stage:el.value}))
+    document.querySelectorAll('[data-stage]').forEach(element =>
+      element.addEventListener('change', () =>
+        updateContact(element.dataset.stage, {stage:element.value})
+      )
     );
-    document.querySelectorAll('[data-owner]').forEach(el =>
-      el.addEventListener('change', () => updateContact(el.dataset.owner, {follow_up_owner:el.value}))
+    document.querySelectorAll('[data-owner]').forEach(element =>
+      element.addEventListener('change', () =>
+        updateContact(element.dataset.owner, {follow_up_owner:element.value})
+      )
     );
 
-    document.getElementById('meetingList').innerHTML =
-      meetings.map(m =>
-        '<div class="row"><span>' + escapeHtml(m.title) + '</span><b>' +
-        escapeHtml(m.meeting_date) + '</b></div>'
-      ).join('') || '<p class="muted">No meetings added yet.</p>';
+    document.getElementById('meetingList').innerHTML = meetings.map(meeting =>
+      '<div class="row"><span>' + escapeHtml(meeting.title) + '</span><b>' +
+      escapeHtml(meeting.meeting_date) + '</b></div>'
+    ).join('') || '<p class="muted">No meetings added yet.</p>';
 
   } catch (error) {
-    console.error(error);
+    console.error('Dashboard load error:', error);
     message('globalMsg', 'Could not load dashboard: ' + error.message);
   }
 }
@@ -397,7 +475,7 @@ async function updateContact(id, changes) {
     if (error) throw error;
     await loadAdmin();
   } catch (error) {
-    console.error(error);
+    console.error('Contact update error:', error);
     message('globalMsg', 'Could not update contact: ' + error.message);
   }
 }
@@ -406,7 +484,7 @@ window.tab = function(id, button) {
   ['overview','contacts','meetings'].forEach(name => {
     document.getElementById(name).classList.toggle('hidden', name !== id);
   });
-  document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tabs button').forEach(tabButton => tabButton.classList.remove('active'));
   button.classList.add('active');
 };
 
@@ -419,21 +497,23 @@ window.csv = function() {
   const keys = ['full_name','whatsapp','growth_areas','stage','follow_up_owner','personal_goal','created_at'];
   const lines = [
     keys.join(','),
-    ...contacts.map(c => keys.map(k => {
-      const value = Array.isArray(c[k]) ? c[k].join('; ') : (c[k] ?? '');
+    ...contacts.map(contact => keys.map(key => {
+      const value = Array.isArray(contact[key]) ? contact[key].join('; ') : (contact[key] ?? '');
       return '"' + String(value).replaceAll('"','""') + '"';
     }).join(','))
   ];
   const file = new Blob([lines.join('\n')], {type:'text/csv;charset=utf-8;'});
   const url = URL.createObjectURL(file);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'grow-together-contacts.csv';
-  a.click();
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'grow-together-contacts.csv';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
   URL.revokeObjectURL(url);
 };
 
-// Update admin button when authentication state changes.
+// Reflect the current authentication state in the header.
 if (db) {
   db.auth.onAuthStateChange((_event, session) => {
     document.getElementById('adminBtn').textContent = session ? 'Admin' : 'Admin login';
