@@ -322,22 +322,14 @@ document.getElementById('regForm').addEventListener('submit', async event => {
       consent_at: new Date().toISOString()
     };
 
-    const {data, error} = await db
-      .from('outreach_contacts')
-      .insert(payload)
-      .select('id')
-      .single();
+    const {error} = await db
+  .from('outreach_contacts')
+  .insert(payload);
 
-    if (error) {
-      console.error('Registration insert failed:', {
-        code: error.code,
-        message: error.message,
-        details: error.details,
-        hint: error.hint
-      });
-      throw error;
-    }
-
+if (error) {
+  console.error('Registration insert failed:', error);
+  throw error;
+}
     document.getElementById('regForm').reset();
     chosen = [];
     document.querySelectorAll('.area').forEach(areaButton => areaButton.classList.remove('on'));
