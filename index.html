@@ -253,4 +253,51 @@ async function logout(){if(db)await db.auth.signOut();show('home')}
   });
 })();
 
+
+// Independent button handling for every button that previously relied on inline onclick.
+// Uses an explicit allowlist of the app's own actions; no eval or dynamic code execution.
+(function bindIndependentButtons(){
+  function run(button, code){
+    let m;
+    if((m=code.match(/^show\(['"]([a-zA-Z0-9_-]+)['"]\)$/))) return window.show(m[1]);
+    if(/^start\(/.test(code)){
+      const mode=new URLSearchParams(window.location.search).get('mode')==='street'?'street':'online';
+      return window.start(mode);
+    }
+    if((m=code.match(/^adminTab\(['"]([a-zA-Z0-9_-]+)['"],\s*this\)$/))) return window.adminTab(m[1],button);
+    if((m=code.match(/^exportCsv\(['"](discoveries|followups)['"]\)$/))) return window.exportCsv(m[1]);
+    if((m=code.match(/^saveFollowup\(['"]([^'"]+)['"]\)$/))) return window.saveFollowup(m[1]);
+    if((m=code.match(/^submit\((true|false)\)$/))) return window.submit(m[1]==='true');
+    const simple={
+      toMap:()=>window.toMap(),
+      toPriority:()=>window.toPriority(),
+      toContext:()=>window.toContext(),
+      makeReflection:()=>window.makeReflection(),
+      showProgramme:()=>window.showProgramme(),
+      toContact:()=>window.toContact(),
+      resetApp:()=>window.resetApp(),
+      logout:()=>window.logout()
+    };
+    if(simple[code]) return simple[code]();
+  }
+  document.addEventListener('click',function(event){
+    const button=event.target.closest('button');
+    if(!button) return;
+    const code=(button.getAttribute('onclick')||'').trim();
+    if(!code) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    try{
+      const result=run(button,code);
+      if(result===undefined && !/^(show|start|adminTab|exportCsv|saveFollowup|submit|toMap|toPriority|toContext|makeReflection|showProgramme|toContact|resetApp|logout)\b/.test(code)){
+        console.warn('No independent action registered for button:',code);
+      }
+    }catch(error){
+      console.error('Button action failed:',code,error);
+      const target=document.getElementById('submitMsg')||document.getElementById('adminMsg')||document.getElementById('loginMsg');
+      if(target) target.innerHTML='<div class="msg error">That action could not be completed. Please try again.</div>';
+    }
+  },true);
+})();
+
 </script></body></html>
