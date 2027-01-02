@@ -237,4 +237,32 @@ async function saveFollowup(id){try{const {error}=await db.from('community_follo
 function adminTab(id,b){['insights','responses','followups'].forEach(x=>$(x).classList.toggle('hidden',x!==id));document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active')}
 function exportCsv(kind){const rows=kind==='followups'?followupRows:allRows;const cols=kind==='followups'?['contact_phone','contact_instagram','selected_area','programme_interest','followup_owner','status','followup_consent_at','created_at']:['selected_area','answers','programme_interest','created_at'];const q=v=>{let x=String(v??'');if(/^[\s\u0000-\u001f]*[=+@-]/.test(x))x="'"+x;return '"'+x.replaceAll('"','""')+'"'};const csv=[cols.join(','),...rows.map(r=>cols.map(k=>q(typeof r[k]==='object'?JSON.stringify(r[k]):r[k])).join(','))].join('\n');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=`grow-together-${kind}.csv`;a.click();URL.revokeObjectURL(u)}
 async function logout(){if(db)await db.auth.signOut();show('home')}
+</script>
+<script>
+/* Independent Start-button fallback. This runs even if the main app script
+   encounters a runtime error, and keeps the landing-to-intro transition usable. */
+(function () {
+  function startDiscovery(mode) {
+    var intro = document.getElementById('intro');
+    var home = document.getElementById('home');
+    if (!intro || !home) {
+      console.error('Grow Together: required home/intro page is missing.');
+      return;
+    }
+    window.growTogetherMode = mode || 'online';
+    document.querySelectorAll('.page').forEach(function (page) {
+      page.classList.toggle('active', page.id === 'intro');
+    });
+    window.scrollTo(0, 0);
+  }
+  window.start = startDiscovery;
+  var button = document.getElementById('startDiscoveryBtn');
+  if (button) {
+    button.addEventListener('click', function (event) {
+      event.preventDefault();
+      var requestedMode = new URLSearchParams(window.location.search).get('mode');
+      startDiscovery(requestedMode === 'street' ? 'street' : 'online');
+    });
+  }
+})();
 </script></body></html>
