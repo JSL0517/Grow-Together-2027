@@ -66,7 +66,7 @@ h2{color:var(--forest)}h3{color:#36534b}.eyebrow{color:#a45e48}.eyebrow-mark{bac
 <div class="footer">GROW TOGETHER · A COMMUNITY FOR MEANINGFUL CONNECTIONS</div></main>
 <script>
 const SUPABASE_URL='https://foobnsfurprcetehveap.supabase.co';const SUPABASE_PUBLISHABLE_KEY='sb_publishable_rg1rqJMsneClXy21xPa34w_yj1HPE4Q';let db=null,mode='online',selected=null,allRows=[],followupRows=[];
-const areas={personal:{name:'Personal growth',icon:'🌱',desc:'Confidence, communication and self-development.'},career:{name:'Career',icon:'💼',desc:'Career direction, professional skills and teamwork.'},health:{name:'Health & fitness',icon:'🌿',desc:'Physical wellbeing, energy and healthy habits.'},relationships:{name:'Family & relationships',icon:'🤝',desc:'Communication, connection and relationships.'},finances:{name:'Finances',icon:'💰',desc:'Financial stability, planning and money management.'},time:{name:'Time management',icon:'⏳',desc:'Priorities, habits and balance in daily life.'}};const keys=Object.keys(areas);const ratings={};keys.forEach(k=>ratings[k]={importance:5,satisfaction:5});const answers={};let contextOptionsReady=false;const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'''}[c]));
+const areas={personal:{name:'Personal growth',icon:'🌱',desc:'Confidence, communication and self-development.'},career:{name:'Career',icon:'💼',desc:'Career direction, professional skills and teamwork.'},health:{name:'Health & fitness',icon:'🌿',desc:'Physical wellbeing, energy and healthy habits.'},relationships:{name:'Family & relationships',icon:'🤝',desc:'Communication, connection and relationships.'},finances:{name:'Finances',icon:'💰',desc:'Financial stability, planning and money management.'},time:{name:'Time management',icon:'⏳',desc:'Priorities, habits and balance in daily life.'}};const keys=Object.keys(areas);const ratings={};keys.forEach(k=>ratings[k]={importance:5,satisfaction:5});const answers={};let contextOptionsReady=false;const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'\x26#'+c.charCodeAt(0)+';');
 function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='admin')loadAdmin()}
 function start(m){
  mode=m||'online';
@@ -76,6 +76,16 @@ function start(m){
  intro.classList.add('active');
 }
 window.start=start;
+// Attach the primary action directly so it does not depend on delegated routing.
+const startButton=$('startDiscoveryBtn');
+if(startButton){
+ startButton.addEventListener('click',function(event){
+  event.preventDefault();
+  try{start(new URLSearchParams(window.location.search).get('mode')==='street'?'street':'online');}
+  catch(error){console.error('Start discovery failed:',error);alert('The activity could not start. Please refresh the page and try again.');}
+ });
+}
+window.addEventListener('error',function(event){console.error('Grow Together runtime error:',event.message,event.filename,event.lineno);});
 window.show=show; window.toMap=toMap; window.toPriority=toPriority; window.toContext=toContext; window.toContact=toContact; window.setRating=setRating; window.shareRadarImage=shareRadarImage; window.downloadRadarImage=downloadRadarImage; window.submit=submit; window.resetApp=resetApp; window.logout=logout; window.adminTab=adminTab; window.exportCsv=exportCsv; window.saveFollowup=saveFollowup;
 if(!$('startDiscoveryBtn')) console.error('Grow Together: start button was not found.');
 function toMap(){renderRatings();show('map')}
@@ -186,12 +196,12 @@ function radarImageBlob(){
   <svg x="82" y="154" width="376" height="376" viewBox="0 0 360 360">${original.innerHTML}</svg>
   <rect x="22" y="548" width="496" height="78" rx="20" fill="#203f3a"/>
   <text x="44" y="576" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.5" fill="#e9c98c">MY CURRENT PRIORITY</text>
-  <text x="44" y="607" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#fffdf8">${esc(priority).replace(/&/g,'&')}</text>
+  <text x="44" y="607" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#fffdf8">${esc(priority)}</text>
   <text x="44" y="631" font-family="Arial,sans-serif" font-size="12" fill="#e7eee7">${esc(note)}</text>
-  <text x="270" y="677" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#69756f">Importance and satisfaction · Rated out of 10</text>
+  <text x="270" y="648" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#69756f">Importance and satisfaction · Rated out of 10</text>
   </svg>`;
   const blob=new Blob([chart],{type:'image/svg+xml;charset=utf-8'});const url=URL.createObjectURL(blob);const image=new Image();
-  image.onload=()=>{const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1400;const ctx=canvas.getContext('2d');ctx.fillStyle='#f6f2e9';ctx.fillRect(0,0,1080,1320);ctx.drawImage(image,0,0,1080,1320);URL.revokeObjectURL(url);canvas.toBlob(png=>png?resolve(png):reject(new Error('Could not create image')),'image/png')};
+  image.onload=()=>{const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1320;const ctx=canvas.getContext('2d');ctx.fillStyle='#f6f2e9';ctx.fillRect(0,0,1080,1320);ctx.drawImage(image,0,0,1080,1320);URL.revokeObjectURL(url);canvas.toBlob(png=>png?resolve(png):reject(new Error('Could not create image')),'image/png')};
   image.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Could not render chart image'))};image.src=url;
  });
 }
