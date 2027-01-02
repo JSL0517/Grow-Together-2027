@@ -185,23 +185,23 @@ function radarImageBlob(){
   if(!original){reject(new Error('Radar chart is not available'));return;}
   const priority=priorityName();
   const note=selected==='maintain'?'A reminder to keep making space for what is already working.':selected==='other'?'A personal focus you have identified for this stage of life.':`A meaningful area you would like to give more attention to right now.`;
-  const chart=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1320" viewBox="0 0 540 660">
-  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6f2e9"/><stop offset="1" stop-color="#e8eee7"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#d8795c"/><stop offset="1" stop-color="#e9c98c"/></linearGradient></defs>
-  <rect width="540" height="660" rx="30" fill="url(#bg)"/>
-  <circle cx="490" cy="72" r="78" fill="#e9c98c" opacity=".22"/><circle cx="42" cy="605" r="94" fill="#d8795c" opacity=".10"/>
+  const chart=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1400" viewBox="0 0 540 700">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6f2e9"/><stop offset="1" stop-color="#e8eee7"/></linearGradient></defs>
+  <rect width="540" height="700" rx="30" fill="url(#bg)"/>
+  <circle cx="490" cy="72" r="78" fill="#e9c98c" opacity=".22"/><circle cx="42" cy="645" r="94" fill="#d8795c" opacity=".10"/>
   <text x="38" y="48" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#a45e48">GROW TOGETHER · MY GROWTH MAP</text>
   <text x="38" y="91" font-family="Georgia,serif" font-size="31" fill="#203f3a">A little more about me.</text>
   <text x="38" y="119" font-family="Arial,sans-serif" font-size="13" fill="#69756f">Six areas · Two perspectives · One personal snapshot</text>
   <rect x="22" y="143" width="496" height="390" rx="24" fill="#fffdf8" stroke="#e7e0d5"/>
   <svg x="82" y="154" width="376" height="376" viewBox="0 0 360 360">${original.innerHTML}</svg>
-  <rect x="22" y="548" width="496" height="78" rx="20" fill="#203f3a"/>
+  <rect x="22" y="548" width="496" height="112" rx="20" fill="#203f3a"/>
   <text x="44" y="576" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.5" fill="#e9c98c">MY CURRENT PRIORITY</text>
   <text x="44" y="607" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#fffdf8">${esc(priority)}</text>
-  <text x="44" y="631" font-family="Arial,sans-serif" font-size="12" fill="#e7eee7">${esc(note)}</text>
-  <text x="270" y="648" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#69756f">Importance and satisfaction · Rated out of 10</text>
+  <text x="44" y="632" font-family="Arial,sans-serif" font-size="12" fill="#e7eee7">${esc(note)}</text>
+  <text x="270" y="683" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#69756f">Importance and satisfaction · Rated out of 10</text>
   </svg>`;
   const blob=new Blob([chart],{type:'image/svg+xml;charset=utf-8'});const url=URL.createObjectURL(blob);const image=new Image();
-  image.onload=()=>{const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1320;const ctx=canvas.getContext('2d');ctx.fillStyle='#f6f2e9';ctx.fillRect(0,0,1080,1320);ctx.drawImage(image,0,0,1080,1320);URL.revokeObjectURL(url);canvas.toBlob(png=>png?resolve(png):reject(new Error('Could not create image')),'image/png')};
+  image.onload=()=>{const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1400;const ctx=canvas.getContext('2d');ctx.fillStyle='#f6f2e9';ctx.fillRect(0,0,1080,1400);ctx.drawImage(image,0,0,1080,1400);URL.revokeObjectURL(url);canvas.toBlob(png=>png?resolve(png):reject(new Error('Could not create image')),'image/png')};
   image.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Could not render chart image'))};image.src=url;
  });
 }
